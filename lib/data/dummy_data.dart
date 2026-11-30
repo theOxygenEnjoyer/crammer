@@ -1,0 +1,50 @@
+import '../models/study_group.dart';
+
+/// Starter data shown on first launch (before anything is saved).
+List<StudyGroup> dummyGroups() => [
+      StudyGroup(
+        id: 'g1',
+        name: 'DS Finals Prep',
+        courseCode: 'CSCI 2301',
+        description: 'Going through past-year papers before finals.',
+        venue: 'Library L2',
+        meetingTime: 'Tue 8 pm',
+        maxMembers: 6,
+        memberCount: 4,
+        isJoined: true,
+        createdAt: DateTime(2026, 11, 20),
+      ),
+      StudyGroup(
+        id: 'g2',
+        name: 'Calculus Crew',
+        courseCode: 'MATH 1310',
+        description: 'Weekly problem-solving session.',
+        venue: 'KICT Cafe',
+        meetingTime: 'Wed 3 pm',
+        maxMembers: 6,
+        memberCount: 6,
+        createdAt: DateTime(2026, 11, 22),
+      ),
+      StudyGroup(
+        id: 'g3',
+        name: 'Mobile Dev Study Circle',
+        courseCode: 'CSCI 4311',
+        description: 'Flutter practice and project help.',
+        venue: 'Lab 3',
+        meetingTime: 'Thu 10 am',
+        maxMembers: 8,
+        memberCount: 3,
+        createdAt: DateTime(2026, 11, 25),
+      ),
+      StudyGroup(
+        id: 'g4',
+        name: 'Database Revision',
+        courseCode: 'CSCI 3305',
+        description: 'SQL and normalization drills.',
+        venue: 'Library L1',
+        meetingTime: 'Fri 2 pm',
+        maxMembers: 5,
+        memberCount: 2,
+        createdAt: DateTime(2026, 11, 27),
+      ),
+    ];
