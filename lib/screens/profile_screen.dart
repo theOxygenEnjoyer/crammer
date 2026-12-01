@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../models/study_group.dart';
 
-/// TODO(Imran): replace this placeholder with the real Profile screen
-/// (stats card E3, "My groups" list using GroupCard).
 class ProfileScreen extends StatelessWidget {
   final List<StudyGroup> groups;
   final void Function(List<StudyGroup>) onGroupsChanged;
@@ -17,14 +15,111 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final joined = groups.where((g) => g.isJoined).toList();
+    final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: ListView(
+        padding: const EdgeInsets.all(16),
         children: [
-          ListTile(title: Text('Total groups: ${groups.length}')),
-          ListTile(title: Text('Joined: ${joined.length}')),
-          for (final g in joined)
-            ListTile(title: Text('${g.name} • ${g.courseCode}')),
+          // ── User info row ──
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: 36,
+                child: Icon(Icons.person, size: 36),
+              ),
+              const SizedBox(width: 16),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Student Name',
+                    style: theme.textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Matric No.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 24),
+
+          // ── Stats card (E3 layout — values wired in milestone 3) ──
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Text(
+                          '${groups.length}',
+                          style: theme.textTheme.headlineMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Total Groups',
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 40,
+                    child: VerticalDivider(
+                      color: theme.colorScheme.outlineVariant,
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Text(
+                          '${joined.length}',
+                          style: theme.textTheme.headlineMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Joined',
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 24),
+
+          // ── My groups section ──
+          Text('My groups', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+
+          if (joined.isEmpty)
+            const Center(
+              child: Padding(
+                padding: EdgeInsets.only(top: 32),
+                child: Text('You haven\'t joined any groups yet.'),
+              ),
+            )
+          else
+            for (final g in joined)
+              Card(
+                child: ListTile(
+                  title: Text('${g.name} • ${g.courseCode}'),
+                  subtitle:
+                      Text('${g.memberCount}/${g.maxMembers} members'),
+                ),
+              ),
         ],
       ),
     );
