@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:crammer/models/study_group.dart';
+import 'package:crammer/screens/add_edit_group_screen.dart';
 
 class GroupDetailScreen extends StatelessWidget {
   const GroupDetailScreen({super.key, required this.group});
@@ -15,7 +16,12 @@ class GroupDetailScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.edit),
             tooltip: 'Edit group',
-            onPressed: () {}, // shortcut: does nothing yet, wire up in milestone 2
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => AddEditGroupScreen(group: group),
+              ),
+            ),
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
