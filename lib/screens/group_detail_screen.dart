@@ -2,13 +2,68 @@ import 'package:flutter/material.dart';
 import 'package:crammer/models/study_group.dart';
 import 'package:crammer/screens/add_edit_group_screen.dart';
 
-class GroupDetailScreen extends StatelessWidget {
-  const GroupDetailScreen({super.key, required this.group});
+class GroupDetailScreen extends StatefulWidget {
+  const GroupDetailScreen({
+    super.key,
+    required this.group,
+    required this.groups,
+    required this.onGroupsChanged,
+  });
 
   final StudyGroup group;
+  final List<StudyGroup> groups;
+  final void Function(List<StudyGroup>) onGroupsChanged;
+
+  @override
+  State<GroupDetailScreen> createState() => _GroupDetailScreenState();
+}
+
+class _GroupDetailScreenState extends State<GroupDetailScreen> {
+  late StudyGroup _group = widget.group;
+  late List<StudyGroup> _groups = widget.groups;
+
+  void _save(StudyGroup updated) {
+    _groups = [for (final g in _groups) g.id == updated.id ? updated : g];
+    widget.onGroupsChanged(_groups); // the shell saves to storage
+    setState(() => _group = updated);
+  }
+
+  void _toggleJoin() {
+    if (_group.isJoined) {
+      _save(_group.copyWith(
+          isJoined: false, memberCount: _group.memberCount - 1));
+    } else if (!_group.isFull) {
+      _save(_group.copyWith(
+          isJoined: true, memberCount: _group.memberCount + 1));
+    }
+  }
+
+  Future<void> _delete() async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete group?'),
+        content: Text('Delete ${_group.name}? This cannot be undone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false), // No = false
+            child: const Text('No'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true), // Yes = true
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    widget.onGroupsChanged(_groups.where((g) => g.id != _group.id).toList());
+    Navigator.pop(context); // back to the list
+  }
 
   @override
   Widget build(BuildContext context) {
+    final group = _group;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Group details'),
@@ -26,7 +81,7 @@ class GroupDetailScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.delete_outline),
             tooltip: 'Delete group',
-            onPressed: () {}, // shortcut: does nothing yet, wire up in milestone 2
+            onPressed: _delete,
           ),
         ],
       ),
@@ -72,8 +127,12 @@ class GroupDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () {}, // shortcut: does nothing yet, wire up in milestone 2
-              child: Text(group.isJoined ? 'Leave group' : 'Join group'),
+              onPressed: group.isFull && !group.isJoined ? null : _toggleJoin,
+              child: Text(group.isJoined
+                  ? 'Leave group'
+                  : group.isFull
+                      ? 'Group is full'
+                      : 'Join group'),
             ),
           ],
         ),

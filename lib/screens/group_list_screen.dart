@@ -29,7 +29,11 @@ class GroupListScreen extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => GroupDetailScreen(group: g),
+                  builder: (_) => GroupDetailScreen(
+                    group: g,
+                    groups: groups,
+                    onGroupsChanged: onGroupsChanged,
+                  ),
                 ),
               ),
             ),
