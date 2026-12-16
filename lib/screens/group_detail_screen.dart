@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:crammer/models/study_group.dart';
-import 'package:crammer/screens/add_edit_group_screen.dart';
+
+import '../models/study_group.dart';
+import 'add_edit_group_screen.dart';
 
 class GroupDetailScreen extends StatefulWidget {
   const GroupDetailScreen({
@@ -24,7 +25,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
 
   void _save(StudyGroup updated) {
     _groups = [for (final g in _groups) g.id == updated.id ? updated : g];
-    widget.onGroupsChanged(_groups); // the shell saves to storage
+    widget.onGroupsChanged(_groups);
     setState(() => _group = updated);
   }
 
@@ -38,19 +39,31 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
     }
   }
 
+  Future<void> _edit() async {
+    final result = await Navigator.push<StudyGroup>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AddEditGroupScreen(group: _group),
+      ),
+    );
+    if (result != null) {
+      _save(result);
+    }
+  }
+
   Future<void> _delete() async {
     final sure = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Delete group?'),
-        content: Text('Delete ${_group.name}? This cannot be undone.'),
+        content: Text('Delete "${_group.name}"? This cannot be undone.'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(ctx, false), // No = false
-            child: const Text('No'),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(ctx, true), // Yes = true
+            onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Delete'),
           ),
         ],
@@ -58,7 +71,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
     );
     if (sure != true || !mounted) return;
     widget.onGroupsChanged(_groups.where((g) => g.id != _group.id).toList());
-    Navigator.pop(context); // back to the list
+    Navigator.pop(context);
   }
 
   @override
@@ -71,12 +84,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
           IconButton(
             icon: const Icon(Icons.edit),
             tooltip: 'Edit group',
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => AddEditGroupScreen(group: group),
-              ),
-            ),
+            onPressed: _edit,
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),

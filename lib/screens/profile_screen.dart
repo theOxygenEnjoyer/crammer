@@ -18,6 +18,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final joined = groups.where((g) => g.isJoined).toList();
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -27,23 +28,21 @@ class ProfileScreen extends StatelessWidget {
           // ── User info row ──
           Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 36,
-                child: Icon(Icons.person, size: 36),
+                backgroundColor: colorScheme.primaryContainer,
+                child: Icon(Icons.person, size: 36, color: colorScheme.onPrimaryContainer),
               ),
               const SizedBox(width: 16),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Student Name',
-                    style: theme.textTheme.titleLarge,
-                  ),
+                  Text('Student Name', style: theme.textTheme.titleLarge),
                   const SizedBox(height: 4),
                   Text(
                     'Matric No.',
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -53,49 +52,52 @@ class ProfileScreen extends StatelessWidget {
 
           const SizedBox(height: 24),
 
-          // ── Stats card (E3 layout — values wired in milestone 3) ──
+          // ── E3 Stats card ──
           Card(
+            elevation: 2,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        Text(
-                          '${groups.length}',
-                          style: theme.textTheme.headlineMedium,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Total Groups',
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ],
+              padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+              child: IntrinsicHeight(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Text(
+                            '${groups.length}',
+                            style: theme.textTheme.headlineMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.primary,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text('Total Groups', style: theme.textTheme.bodyMedium),
+                        ],
+                      ),
                     ),
-                  ),
-                  SizedBox(
-                    height: 40,
-                    child: VerticalDivider(
-                      color: theme.colorScheme.outlineVariant,
+                    VerticalDivider(
+                      width: 32,
+                      thickness: 1,
+                      color: colorScheme.outlineVariant,
                     ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      children: [
-                        Text(
-                          '${joined.length}',
-                          style: theme.textTheme.headlineMedium,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Joined',
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ],
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Text(
+                            '${joined.length}',
+                            style: theme.textTheme.headlineMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.primary,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text('Joined', style: theme.textTheme.bodyMedium),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -107,10 +109,15 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 8),
 
           if (joined.isEmpty)
-            const Center(
-              child: Padding(
-                padding: EdgeInsets.only(top: 32),
-                child: Text("You haven't joined any groups yet."),
+            Padding(
+              padding: const EdgeInsets.only(top: 32),
+              child: Center(
+                child: Text(
+                  'You haven\'t joined any groups yet.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ),
             )
           else
@@ -122,7 +129,7 @@ class ProfileScreen extends StatelessWidget {
                   MaterialPageRoute(
                     builder: (_) => GroupDetailScreen(
                       group: g,
-                      groups: groups, // full list, not just joined ones
+                      groups: groups,
                       onGroupsChanged: onGroupsChanged,
                     ),
                   ),

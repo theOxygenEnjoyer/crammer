@@ -5,10 +5,8 @@ import '../widgets/group_card.dart';
 import 'add_edit_group_screen.dart';
 import 'group_detail_screen.dart';
 
-// The two options in the E2 sort menu
 enum SortOption { name, newest }
 
-// Groups tab: search bar, open spots only chip, sort menu (E2), a list of GroupCards, and a + button to add a group
 class GroupListScreen extends StatefulWidget {
   final List<StudyGroup> groups;
   final void Function(List<StudyGroup>) onGroupsChanged;
@@ -35,8 +33,6 @@ class _GroupListScreenState extends State<GroupListScreen> {
     super.dispose();
   }
 
-  // Applying search, the open spots only filter, and the sort order
-  // The original list is never changed since work is done on a copy
   List<StudyGroup> get _visibleGroups {
     final q = _query.trim().toLowerCase();
 
@@ -52,7 +48,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
       result.sort(
           (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
     } else {
-      result.sort((a, b) => b.createdAt.compareTo(a.createdAt)); // newest first
+      result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     }
     return result;
   }
@@ -63,7 +59,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
       MaterialPageRoute(
         builder: (_) => GroupDetailScreen(
           group: g,
-          groups: widget.groups, // full list, not the filtered one
+          groups: widget.groups,
           onGroupsChanged: widget.onGroupsChanged,
         ),
       ),
@@ -71,8 +67,6 @@ class _GroupListScreenState extends State<GroupListScreen> {
   }
 
   Future<void> _addGroup() async {
-
-    // for Imran: the Add/Edit form
     final created = await Navigator.push<StudyGroup>(
       context,
       MaterialPageRoute(builder: (_) => const AddEditGroupScreen()),
@@ -90,8 +84,6 @@ class _GroupListScreenState extends State<GroupListScreen> {
       appBar: AppBar(
         title: const Text('Crammer'),
         actions: [
-
-          // E2: sort menu
           PopupMenuButton<SortOption>(
             icon: const Icon(Icons.sort),
             tooltip: 'Sort',
@@ -107,8 +99,6 @@ class _GroupListScreenState extends State<GroupListScreen> {
       ),
       body: Column(
         children: [
-
-          // Search bar
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: TextField(
@@ -131,8 +121,6 @@ class _GroupListScreenState extends State<GroupListScreen> {
               onChanged: (value) => setState(() => _query = value),
             ),
           ),
-          
-          // Open spots only filter chip
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
