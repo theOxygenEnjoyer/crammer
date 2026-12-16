@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/study_group.dart';
+import '../widgets/group_card.dart';
+import 'group_detail_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final List<StudyGroup> groups;
@@ -108,16 +110,22 @@ class ProfileScreen extends StatelessWidget {
             const Center(
               child: Padding(
                 padding: EdgeInsets.only(top: 32),
-                child: Text('You haven\'t joined any groups yet.'),
+                child: Text("You haven't joined any groups yet."),
               ),
             )
           else
             for (final g in joined)
-              Card(
-                child: ListTile(
-                  title: Text('${g.name} • ${g.courseCode}'),
-                  subtitle:
-                      Text('${g.memberCount}/${g.maxMembers} members'),
+              GroupCard(
+                group: g,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => GroupDetailScreen(
+                      group: g,
+                      groups: groups, // full list, not just joined ones
+                      onGroupsChanged: onGroupsChanged,
+                    ),
+                  ),
                 ),
               ),
         ],
