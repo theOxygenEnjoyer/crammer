@@ -24,12 +24,16 @@ lib/
   services/group_storage.dart  shared_preferences save/load
   data/dummy_data.dart      Starter groups for first launch
   screens/
-    home_shell.dart         Bottom nav + owns the group list
-    group_list_screen.dart  Groups tab
-    group_detail_screen.dart Group Detail
-    group_form_screen.dart  Add/Edit form
-    profile_screen.dart     Profile tab
-  widgets/group_card.dart   Reusable GroupCard
+    home_shell.dart          Bottom nav + owns the group list
+    group_list_screen.dart   Groups tab (search, filter, E2 sort)
+    group_detail_screen.dart Group Detail (join/leave, edit, delete)
+    add_edit_group_screen.dart Add/Edit form with validation
+    profile_screen.dart      Profile tab (E3 stats card, "My groups")
+  widgets/
+    group_card.dart          Reusable GroupCard (List + Profile)
+    spots_badge.dart         E8 "Full" / "x spots left" badge
+test/
+  crammer_test.dart          Model, storage, form and restart tests
 ```
 
 ## How the data flows
@@ -38,20 +42,31 @@ lib/
 
 ## Feature checklist
 
-- [ ] Group List with GroupCard
-- [ ] Search-as-you-type + "Open spots only" chip
-- [ ] E2 Sort menu (name / newest)
-- [ ] Group Detail
-- [ ] Join / Leave + member count
-- [ ] Delete with confirm dialog
-- [ ] E8 "Full" / "x spots left" badge
-- [ ] Add / Edit form with validation
-- [ ] Profile with "My groups"
-- [ ] E3 Stats card
+- [x] Group List with GroupCard
+- [x] Search-as-you-type + "Open spots only" chip
+- [x] E2 Sort menu (name / newest)
+- [x] Group Detail
+- [x] Join / Leave + member count
+- [x] Delete with confirm dialog
+- [x] E8 "Full" / "x spots left" badge
+- [x] Add / Edit form with validation
+- [x] Profile with "My groups"
+- [x] E3 Stats card
 - [x] StudyGroup model with toJson/fromJson
 - [x] GroupStorage (shared_preferences)
 - [x] Bottom-nav shell + dummy data
-- [ ] Data survives restart (tested)
+- [x] Data survives restart (tested)
+
+## Testing
+
+Run the automated checks from the project folder:
+
+```
+flutter analyze
+flutter test
+```
+
+`test/crammer_test.dart` covers the model JSON round-trip, storage save/load, form validation, and that join/leave/add changes are still there after the app is restarted.
 
 ## Contribution
 
