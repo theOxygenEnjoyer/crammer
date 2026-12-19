@@ -76,3 +76,11 @@ flutter test
 | Muhammad Amirul Haziq bin Muhamad Hasmahadi | 2319959 | Model, GroupStorage, bottom-nav shell, dummy data, README |
 | Muhammad Harith Ikhwan bin Mohamed Hanef | 2310515 | Group Detail, Join/Leave, delete dialog, E8 badge |
 | Suhaib Adnaan | 2317573 | Group List, GroupCard, search + filter, E2 sort |
+
+## Demo videos (unlisted — total ~15 min)
+| Member | Demonstrates | Link |
+|---|---|---|
+| Muhammad Imran Bin Nor Azuhar | Profile + Add/Edit Group | (https://youtu.be/6EQJxlAhS1Q) |
+| <name> | add form + validation | <youtube link> |
+| Muhammad Harith Ikhwan bin Mohamed Hanef | edit + delete with confirm | (https://youtu.be/tWVxgLxVWrs) |
+| <name> | search/filter + twist + restart | <youtube link> |
